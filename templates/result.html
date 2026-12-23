@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="/" class="brand">
+        Placement<span>Ready</span>
+    </a>
+
+    <a href="/" class="back-link">
+        New Assessment
+    </a>
+
+</header>
+
+<main class="container result-container">
+
+    <section class="intro">
+
+        <p class="eyebrow">YOUR ASSESSMENT</p>
+
+        <h1>Placement Readiness Report</h1>
+
+        <p class="subtitle">
+            Hello {{ name }}, here is your result.
+        </p>
+
+    </section>
+
+    <section class="result-card">
+
+        <p class="result-label">
+            Overall Readiness Score
+        </p>
+
+        <div class="score">
+            {{ overall }}<small>/100</small>
+        </div>
+
+        <div class="progress">
+
+            <span style="width: {{ overall }}%">
+            </span>
+
+        </div>
+
+        <h2>{{ category }} Readiness</h2>
+
+        <p>{{ message }}</p>
+
+    </section>
+
+    <section class="recommendations">
+
+        <h2>Skills to Improve</h2>
+
+        {% if skill_gaps %}
+
+            <ul>
+                {% for skill in skill_gaps %}
+                    <li>{{ skill|capitalize }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Suggested Improvements</h3>
+
+            <ul>
+                {% for suggestion in suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+
+        {% else %}
+
+            <p>
+                You selected all listed skills.
+                Continue practising and building projects.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <a href="/" class="primary-link">
+        Check Another Student →
+    </a>
+
+    <p class="note">
+        This result is an educational estimate,
+        not a guaranteed placement outcome.
+    </p>
+
+</main>
+
+</body>
+</html>

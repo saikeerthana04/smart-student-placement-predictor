@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Student Placement Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="/" class="brand">
+        Placement<span>Ready</span>
+    </a>
+
+    <span>Student Assessment</span>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+
+        <p class="eyebrow">
+            SMART STUDENT PLACEMENT PREDICTOR
+        </p>
+
+        <h1>
+            Understand your placement readiness.
+        </h1>
+
+        <p class="subtitle">
+            Enter your scores and skills to receive
+            your placement readiness estimate.
+        </p>
+
+    </section>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form class="form-card"
+          method="POST"
+          id="predictForm">
+
+        <h2>Student Details</h2>
+
+        <div class="form-grid">
+
+            <label>
+                Full Name
+                <input type="text"
+                       name="name"
+                       placeholder="Enter your name"
+                       required>
+            </label>
+
+            <label>
+                Email
+                <input type="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       required>
+            </label>
+
+            <label>
+                Technical Skills Score
+                <input type="number"
+                       name="technical_score"
+                       min="0" max="100"
+                       placeholder="0-100"
+                       required>
+            </label>
+
+            <label>
+                Aptitude Score
+                <input type="number"
+                       name="aptitude"
+                       min="0" max="100"
+                       placeholder="0-100"
+                       required>
+            </label>
+
+            <label>
+                Academic Marks
+                <input type="number"
+                       name="academics"
+                       min="0" max="100"
+                       placeholder="0-100"
+                       required>
+            </label>
+
+            <label>
+                Interview Performance
+                <input type="number"
+                       name="interview"
+                       min="0" max="100"
+                       placeholder="0-100"
+                       required>
+            </label>
+
+        </div>
+
+        <div class="skills-block">
+
+            <h3>Technical Skills You Know</h3>
+
+            <p>Select your skills:</p>
+
+            <div class="skill-list">
+
+                <label class="check">
+                    <input type="checkbox"
+                           name="skills"
+                           value="python">
+                    Python
+                </label>
+
+                <label class="check">
+                    <input type="checkbox"
+                           name="skills"
+                           value="sql">
+                    SQL
+                </label>
+
+                <label class="check">
+                    <input type="checkbox"
+                           name="skills"
+                           value="html">
+                    HTML
+                </label>
+
+                <label class="check">
+                    <input type="checkbox"
+                           name="skills"
+                           value="css">
+                    CSS
+                </label>
+
+                <label class="check">
+                    <input type="checkbox"
+                           name="skills"
+                           value="javascript">
+                    JavaScript
+                </label>
+
+            </div>
+
+        </div>
+
+        <button type="submit">
+            Predict My Readiness →
+        </button>
+
+        <p class="note">
+            This is an educational estimate,
+            not a guarantee of placement.
+        </p>
+
+    </form>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
